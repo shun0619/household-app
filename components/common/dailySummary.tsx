@@ -8,9 +8,8 @@ interface DailySummaryProps {
   dailyTransactions: Transaction[];
 }
 
-const DailySummary = ({dailyTransactions}: DailySummaryProps) => {
-
-  const {income, expense, balance } = calculateSummary(dailyTransactions)
+const DailySummary = ({ dailyTransactions }: DailySummaryProps) => {
+  const { income, expense, balance } = calculateSummary(dailyTransactions);
 
   return (
     <Box>

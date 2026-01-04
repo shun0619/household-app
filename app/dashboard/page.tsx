@@ -17,7 +17,8 @@ const HomePage = () => {
   const [currentMonth, setCurrentMonth] = useState(new Date());
   const [currentDay, setCurrentDay] = useState(todayFormat);
   const [isFormOpen, setIsFormOpen] = useState(false);
-  const [selectedTransaction, setSelectedTransaction] = useState<TransactionWithCategory | null>(null);
+  const [selectedTransaction, setSelectedTransaction] =
+    useState<TransactionWithCategory | null>(null);
 
   // 取引データ（ロジックは hook に集約）
   const {
@@ -30,7 +31,7 @@ const HomePage = () => {
 
   const closeForm = () => setIsFormOpen(false);
 
-  const handleSelectTransaction = (transaction : TransactionWithCategory) => {
+  const handleSelectTransaction = (transaction: TransactionWithCategory) => {
     setSelectedTransaction(transaction);
     setIsFormOpen(true);
   };

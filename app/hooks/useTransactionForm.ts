@@ -155,8 +155,8 @@ export function useTransactionForm(
   const resetTypeAndFields = (type: "income" | "expense") => {
     setValue("type", type);
     setValue("category", ""); // タイプが変わるとカテゴリは無効になるためリセット
-    setValue("content", "");  // 内容はタイプ依存しないが、峻の仕様に合わせてリセット
-    setValue("amount", 0);    // 金額もリセット
+    setValue("content", ""); // 内容はタイプ依存しないが、峻の仕様に合わせてリセット
+    setValue("amount", 0); // 金額もリセット
     setSelectedTransaction?.(null); // 編集モード解除
   };
 

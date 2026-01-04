@@ -15,7 +15,10 @@ export async function DELETE(
   } = await supabase.auth.getUser();
 
   if (userError || !user) {
-    return NextResponse.json({ error: "ユーザーが認証されていません" }, { status: 401 });
+    return NextResponse.json(
+      { error: "ユーザーが認証されていません" },
+      { status: 401 }
+    );
   }
 
   const { error } = await supabase
@@ -28,9 +31,11 @@ export async function DELETE(
     return NextResponse.json({ error: error.message }, { status: 500 });
   }
 
-  return NextResponse.json({ message: "Transaction deleted successfully" }, { status: 200 });
+  return NextResponse.json(
+    { message: "Transaction deleted successfully" },
+    { status: 200 }
+  );
 }
-
 
 export async function PUT(
   request: NextRequest,
@@ -45,12 +50,15 @@ export async function PUT(
   } = await supabase.auth.getUser();
 
   if (userError || !user) {
-    return NextResponse.json({ error: "ユーザーが認証されていません" }, { status: 401 });
+    return NextResponse.json(
+      { error: "ユーザーが認証されていません" },
+      { status: 401 }
+    );
   }
 
   const body = await request.json();
 
-    // まずカテゴリ名から category_id を取得
+  // まずカテゴリ名から category_id を取得
   const { data: categoryData, error: categoryError } = await supabase
     .from("categories")
     .select("id")
@@ -59,7 +67,10 @@ export async function PUT(
     .single();
 
   if (categoryError || !categoryData) {
-    return NextResponse.json({ error: "カテゴリが見つかりません" }, { status: 400 });
+    return NextResponse.json(
+      { error: "カテゴリが見つかりません" },
+      { status: 400 }
+    );
   }
 
   const { data, error } = await supabase
@@ -79,7 +90,10 @@ export async function PUT(
   }
 
   if (!data) {
-    return NextResponse.json({ error: "トランザクションが見つかりません" }, { status: 404 });
+    return NextResponse.json(
+      { error: "トランザクションが見つかりません" },
+      { status: 404 }
+    );
   }
 
   return NextResponse.json(
@@ -87,4 +101,3 @@ export async function PUT(
     { status: 200 }
   );
 }
-

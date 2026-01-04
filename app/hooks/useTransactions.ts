@@ -3,7 +3,9 @@ import { formatMonth } from "@/app/utils/formatting";
 import { Category, TransactionWithCategory } from "@/app/types";
 
 export function useTransactions(currentMonth: Date, currentDay: string) {
-  const [transactions, setTransactions] = useState<TransactionWithCategory[]>([]);
+  const [transactions, setTransactions] = useState<TransactionWithCategory[]>(
+    []
+  );
   const [categories, setCategories] = useState<Category[]>([]);
   const [isLoading, setIsLoading] = useState(true);
 
@@ -40,9 +42,7 @@ export function useTransactions(currentMonth: Date, currentDay: string) {
 
   // 月次フィルタ
   const monthlyTransactions = currentMonth
-    ? transactions.filter((t) =>
-        t.date.startsWith(formatMonth(currentMonth))
-      )
+    ? transactions.filter((t) => t.date.startsWith(formatMonth(currentMonth)))
     : [];
 
   // 日次フィルタ

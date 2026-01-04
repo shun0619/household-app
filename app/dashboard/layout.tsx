@@ -37,7 +37,11 @@ export default function AppShell({ children }: { children: ReactNode }) {
       <Suspense fallback={null}>
         <ThemeProvider theme={theme}>
           <Box
-            sx={{ display: { md: "flex" }, bgcolor: "grey.100", minHeight: "100vh" }}
+            sx={{
+              display: { md: "flex" },
+              bgcolor: "grey.100",
+              minHeight: "100vh",
+            }}
           >
             <CssBaseline />
 

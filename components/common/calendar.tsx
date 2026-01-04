@@ -5,7 +5,12 @@ import dayGridPlugin from "@fullcalendar/daygrid";
 import jaLocale from "@fullcalendar/core/locales/ja";
 import { DatesSetArg, EventContentArg } from "@fullcalendar/core/index.js";
 import "../../app/calendar.css";
-import { Balance, CalendarContent, Transaction, TransactionWithCategory } from "@/app/types";
+import {
+  Balance,
+  CalendarContent,
+  Transaction,
+  TransactionWithCategory,
+} from "@/app/types";
 import { calculateDailyBalances } from "@/app/utils/financialCalculations";
 import { formatCurrency } from "@/app/utils/formatting";
 import interactionPlugin from "@fullcalendar/interaction";
@@ -30,7 +35,7 @@ const Calendar = ({
   currentDay,
   today,
   setIsFormOpen,
-  setSelectedTransaction
+  setSelectedTransaction,
 }: CalendarProps) => {
   // 日付ごとの収支を計算
   const dailyBalances = calculateDailyBalances(monthlyTransactions);
@@ -87,7 +92,7 @@ const Calendar = ({
   const handleDateClick = (clickInfo: DateClickArg) => {
     setCurrentDay(clickInfo.dateStr);
     setIsFormOpen(false);
-    setSelectedTransaction(null)
+    setSelectedTransaction(null);
     if (isSameDay(currentDay, clickInfo.dateStr)) setIsFormOpen(true);
   };
 

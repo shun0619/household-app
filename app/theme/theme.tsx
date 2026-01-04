@@ -58,6 +58,7 @@ export const theme = createTheme({
       食費: deepOrange[500],
       日用品: lightGreen[500],
       交通費: amber[500],
+      交際費: green[500],
       娯楽: pink[300],
       住居費: cyan[300],
     }

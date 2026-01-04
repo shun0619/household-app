@@ -3,7 +3,7 @@
 // ==============================
 export type TransactionType = 'income' | 'expense'
 export type IncomeCategory = "給料" | "副業" | "お小遣い"
-export type ExpenseCategory = "食費" | "日用品" | "交通費" | "娯楽" | "住居費"
+export type ExpenseCategory = "食費" | "日用品" | "交通費" | "娯楽" | "住居費" | "交際費";
 
 // ==============================
 // categories テーブル

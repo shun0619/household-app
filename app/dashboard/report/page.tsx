@@ -18,24 +18,36 @@ const ReportPage = () => {
     p: 2,
   };
 
-    const currentDay = format(new Date(), "yyyy-MM-dd");
-    const [currentMonth, setCurrentMonth] = useState<Date>(new Date())
-    const {monthlyTransactions, isLoading} = useTransactions(currentMonth, currentDay);
+  const currentDay = format(new Date(), "yyyy-MM-dd");
+  const [currentMonth, setCurrentMonth] = useState<Date>(new Date());
+  const { monthlyTransactions, isLoading } = useTransactions(
+    currentMonth,
+    currentDay
+  );
 
   return (
     <Grid container spacing={2}>
       <Grid size={{ xs: 12 }}>
-        <MonthSelecter currentMonth={currentMonth} setCurrentMonth={setCurrentMonth} />
+        <MonthSelecter
+          currentMonth={currentMonth}
+          setCurrentMonth={setCurrentMonth}
+        />
       </Grid>
 
       <Grid size={{ xs: 12, md: 4 }}>
         <Paper sx={commonPaperStyle}>
-          <CategoryChart monthlyTransactions={monthlyTransactions} isLoading={isLoading} />
+          <CategoryChart
+            monthlyTransactions={monthlyTransactions}
+            isLoading={isLoading}
+          />
         </Paper>
       </Grid>
       <Grid size={{ xs: 12, md: 8 }}>
         <Paper sx={commonPaperStyle}>
-          <BarChart monthlyTransactions={monthlyTransactions} isLoading={isLoading} />
+          <BarChart
+            monthlyTransactions={monthlyTransactions}
+            isLoading={isLoading}
+          />
         </Paper>
       </Grid>
       <Grid size={{ xs: 12 }}>

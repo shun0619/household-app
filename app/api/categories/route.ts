@@ -9,7 +9,6 @@ export async function GET() {
     .from("categories")
     .select("id, name, type, created_at"); // ← 改行や末尾カンマをなくす
 
-
   if (error) {
     return NextResponse.json({ error: error.message }, { status: 500 });
   }

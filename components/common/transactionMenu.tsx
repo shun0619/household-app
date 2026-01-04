@@ -67,9 +67,11 @@ const TransactionMenu = ({
             <Typography variant="body1">内訳</Typography>
           </Box>
           {/* 右側の追加ボタン */}
-          <Button 
-          onClick={() => setIsFormOpen(true)}
-          startIcon={<AddCircleIcon />} color="primary">
+          <Button
+            onClick={() => setIsFormOpen(true)}
+            startIcon={<AddCircleIcon />}
+            color="primary"
+          >
             内訳を追加
           </Button>
         </Box>

@@ -44,9 +44,10 @@ export function CategoryChart({
     交通費: theme.palette.expenseCategoryColor.交通費,
     娯楽: theme.palette.expenseCategoryColor.娯楽,
     住居費: theme.palette.expenseCategoryColor.住居費,
+    交際費: theme.palette.expenseCategoryColor.交際費,
   };
 
-   const categorySums = monthlyTransactions
+  const categorySums = monthlyTransactions
     .filter((transaction) => transaction.type === selectedType)
     .reduce<Record<IncomeCategory | ExpenseCategory | "未分類", number>>(
       (acc, transaction) => {
@@ -77,18 +78,18 @@ export function CategoryChart({
       {
         data: categoryValue,
         backgroundColor: [
-          ...categoryLabel.map((label) => 
-            selectedType === "income" 
+          ...categoryLabel.map((label) =>
+            selectedType === "income"
               ? incomeCategoryColor[label as IncomeCategory]
               : expenseCategoryColor[label as ExpenseCategory]
-          )
+          ),
         ],
         borderColor: [
-         ...categoryLabel.map((label) => 
-            selectedType === "income" 
+          ...categoryLabel.map((label) =>
+            selectedType === "income"
               ? incomeCategoryColor[label as IncomeCategory]
               : expenseCategoryColor[label as ExpenseCategory]
-          )
+          ),
         ],
         borderWidth: 1,
       },
