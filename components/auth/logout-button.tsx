@@ -13,5 +13,5 @@ export function LogoutButton() {
     router.push("/auth/login");
   };
 
-  return <Button variant="ghost" onClick={logout}>ログアウト</Button>;
+  return <Button variant="ghost" onClick={logout}>Logout</Button>;
 }

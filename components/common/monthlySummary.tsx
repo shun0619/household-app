@@ -24,7 +24,7 @@ export default function MonthlySummary({
   
   return (
     <Grid container spacing={{ xs: 1, sm: 2 }} mb={2}>
-      {/* 収入 */}
+      {/* Income */}
       <Grid size={4} display={"flex"} flexDirection={"column"}>
         <Card
           sx={{
@@ -37,7 +37,7 @@ export default function MonthlySummary({
           <CardContent sx={{ padding: { xs: 1, sm: 2 } }}>
             <Stack direction="row">
               <ArrowUpwardIcon sx={{ fontSize: "2rem" }} />
-              <Typography>収入</Typography>
+              <Typography>Income</Typography>
             </Stack>
             <Typography
               textAlign="right"
@@ -48,12 +48,12 @@ export default function MonthlySummary({
                 fontSize: { xs: "0.8rem", sm: "1re,", md: "1.2rem" },
               }}
             >
-              ¥{formatCurrency(income)}
+              {formatCurrency(income)}
             </Typography>
           </CardContent>
         </Card>
       </Grid>
-      {/* 支出 */}
+      {/* Expense */}
       <Grid size={4} display={"flex"} flexDirection={"column"}>
         <Card
           sx={{
@@ -66,7 +66,7 @@ export default function MonthlySummary({
           <CardContent sx={{ padding: { xs: 1, sm: 2 } }}>
             <Stack direction="row">
               <ArrowDownwardIcon sx={{ fontSize: "2rem" }} />
-              <Typography>支出</Typography>
+              <Typography>Expense</Typography>
             </Stack>
             <Typography
               textAlign="right"
@@ -77,12 +77,12 @@ export default function MonthlySummary({
                 fontSize: { xs: "0.8rem", sm: "1re,", md: "1.2rem" },
               }}
             >
-              ¥{formatCurrency(expense)}
+              {formatCurrency(expense)}
             </Typography>
           </CardContent>
         </Card>
       </Grid>
-      {/* 残高 */}
+      {/* Balance */}
       <Grid size={4} display={"flex"} flexDirection={"column"}>
         <Card
           sx={{
@@ -95,7 +95,7 @@ export default function MonthlySummary({
           <CardContent sx={{ padding: { xs: 1, sm: 2 } }}>
             <Stack direction="row">
               <AccountBalanceIcon sx={{ fontSize: "2rem" }} />
-              <Typography>残高</Typography>
+              <Typography>Balance</Typography>
             </Stack>
             <Typography
               textAlign="right"
@@ -106,7 +106,7 @@ export default function MonthlySummary({
                 fontSize: { xs: "0.8rem", sm: "1re,", md: "1.2rem" },
               }}
             >
-              ¥{formatCurrency(balance)}
+              {formatCurrency(balance)}
             </Typography>
           </CardContent>
         </Card>

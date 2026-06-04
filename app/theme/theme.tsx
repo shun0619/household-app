@@ -50,17 +50,17 @@ export const theme = createTheme({
     },
 
     incomeCategoryColor: {
-      給料: lightBlue[600],
-      副業: cyan[200],
-      お小遣い: lightGreen["A700"],
+      Salary: lightBlue[600],
+      "Side Income": cyan[200],
+      Allowance: lightGreen["A700"],
     },
     expenseCategoryColor: {
-      食費: deepOrange[500],
-      日用品: lightGreen[500],
-      交通費: amber[500],
-      交際費: green[500],
-      娯楽: pink[300],
-      住居費: cyan[300],
+      Food: deepOrange[500],
+      "Daily Necessities": lightGreen[500],
+      Transportation: amber[500],
+      "Social Expenses": green[500],
+      Entertainment: pink[300],
+      Housing: cyan[300],
     }
   },
 });

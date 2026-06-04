@@ -14,14 +14,14 @@ const DailySummary = ({ dailyTransactions }: DailySummaryProps) => {
   return (
     <Box>
       <Grid container spacing={2}>
-        {/* 収入 */}
+        {/* Income */}
         <Grid size={6} display={"flex"}>
           <Card
             sx={{ bgcolor: (theme) => theme.palette.grey[100], flexGrow: 1 }}
           >
             <CardContent>
               <Typography variant="body2" noWrap textAlign="center">
-                収入
+                Income
               </Typography>
               <Typography
                 textAlign="right"
@@ -33,19 +33,19 @@ const DailySummary = ({ dailyTransactions }: DailySummaryProps) => {
                   flexGrow: 1,
                 }}
               >
-                ¥{formatCurrency(income)}
+                {formatCurrency(income)}
               </Typography>
             </CardContent>
           </Card>
         </Grid>
-        {/* 支出 */}
+        {/* Expense */}
         <Grid size={6} display={"flex"}>
           <Card
             sx={{ bgcolor: (theme) => theme.palette.grey[100], flexGrow: 1 }}
           >
             <CardContent>
               <Typography variant="body2" noWrap textAlign="center">
-                支出
+                Expense
               </Typography>
               <Typography
                 textAlign="right"
@@ -57,7 +57,7 @@ const DailySummary = ({ dailyTransactions }: DailySummaryProps) => {
                   flexGrow: 1,
                 }}
               >
-                ¥{formatCurrency(expense)}
+                {formatCurrency(expense)}
               </Typography>
             </CardContent>
           </Card>
@@ -69,7 +69,7 @@ const DailySummary = ({ dailyTransactions }: DailySummaryProps) => {
           >
             <CardContent>
               <Typography variant="body2" noWrap textAlign="center">
-                残高
+                Balance
               </Typography>
               <Typography
                 textAlign="right"
@@ -81,7 +81,7 @@ const DailySummary = ({ dailyTransactions }: DailySummaryProps) => {
                   flexGrow: 1,
                 }}
               >
-                ¥{formatCurrency(balance)}
+                {formatCurrency(balance)}
               </Typography>
             </CardContent>
           </Card>

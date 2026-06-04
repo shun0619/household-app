@@ -64,7 +64,7 @@ const TransactionMenu = ({
           {/* 左側のメモアイコンとテキスト */}
           <Box display="flex" alignItems="center">
             <NotesIcon sx={{ mr: 1 }} />
-            <Typography variant="body1">内訳</Typography>
+            <Typography variant="body1">Contents</Typography>
           </Box>
           {/* 右側の追加ボタン */}
           <Button
@@ -72,11 +72,11 @@ const TransactionMenu = ({
             startIcon={<AddCircleIcon />}
             color="primary"
           >
-            内訳を追加
+            Add Details
           </Button>
         </Box>
         <Box sx={{ flexGrow: 1, overflowY: "auto" }}>
-          <List aria-label="取引履歴">
+          <List aria-label="Transaction history">
             <Stack spacing={2}>
               {dailyTransactions?.map((transaction) => (
                 <ListItem disablePadding key={transaction.id}>
@@ -96,39 +96,56 @@ const TransactionMenu = ({
                           container
                           spacing={1}
                           alignItems="center"
-                          sx={{ flexWrap: "wrap" }}
+                          wrap="nowrap"
                         >
-                          <Grid size={1}>
+                          {/* Icon */}
+                          <Grid>
                             {
                               IconComponents[
-                                transaction?.categories?.name ?? "未分類"
+                                transaction?.categories?.name ?? "Uncategorized"
                               ]
                             }
                           </Grid>
-                          <Grid size={3}>
+
+                          {/* Main Content */}
+                          <Grid sx={{ minWidth: 0, flex: 1 }}>
+                            {/* Category */}
+                            <Typography
+                              variant="body2"
+                              noWrap
+                              sx={{
+                                fontWeight: 700,
+                                fontSize: "0.95rem",
+                                lineHeight: 1.2,
+                              }}
+                            >
+                              {transaction?.categories?.name ?? "Uncategorized"}
+                            </Typography>
+
+                            {/* Description */}
                             <Typography
                               variant="caption"
-                              display="block"
-                              gutterBottom
+                              noWrap
+                              color="text.secondary"
+                              sx={{
+                                fontSize: "0.75rem",
+                              }}
                             >
-                              {transaction?.categories?.name ?? "未分類"}
-                            </Typography>
-                          </Grid>
-                          <Grid size={4}>
-                            <Typography variant="body2" gutterBottom>
                               {transaction.content}
                             </Typography>
                           </Grid>
-                          <Grid size={4}>
+
+                          {/* Amount */}
+                          <Grid>
                             <Typography
-                              gutterBottom
-                              textAlign={"right"}
-                              color="text.secondary"
+                              textAlign="right"
                               sx={{
-                                wordBreak: "break-all",
+                                fontWeight: 700,
+                                fontSize: "1rem",
+                                whiteSpace: "nowrap",
                               }}
                             >
-                              ￥{formatCurrency(transaction.amount)}
+                              {formatCurrency(transaction.amount)}
                             </Typography>
                           </Grid>
                         </Grid>

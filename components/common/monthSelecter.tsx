@@ -33,18 +33,18 @@ export const MonthSelecter = ({
           color={"error"}
           variant="contained"
         >
-          前月
+          Previous Month
         </Button>
         <DatePicker
           onChange={(date) => date && setCurrentMonth(date)}
           value={currentMonth}
-          label="年月を選択"
+          label="Select Year and Month"
           sx={{ mx: 2, backgroundColor: "white" }}
           views={["year", "month"]}
-          format="yyyy年 MM月"
+          format="MM/yyyy"
           slotProps={{
-            toolbar: { toolbarFormat: "yyyy年 MM月" },
-            calendarHeader: { format: "yyyy年 MM月" },
+            toolbar: { toolbarFormat: "MM/yyyy" },
+            calendarHeader: { format: "MM/yyyy" },
           }}
         />
         <Button
@@ -52,7 +52,7 @@ export const MonthSelecter = ({
           color={"primary"}
           variant="contained"
         >
-          翌月
+          Next Month
         </Button>
       </Box>
     </LocalizationProvider>

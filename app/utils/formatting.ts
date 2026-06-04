@@ -4,7 +4,7 @@ export function formatMonth(date: Date): string {
   return format(date, "yyyy-MM");
 }
 
-//　日本円に変換する関数
+// Convert amount to US Dollar format
 export function formatCurrency(amount: number): string {
-  return amount.toLocaleString("ja-JP");
+  return amount.toLocaleString("en-US", { style: "currency", currency: "USD" });
 }

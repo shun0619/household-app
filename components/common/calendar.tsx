@@ -2,8 +2,9 @@
 
 import FullCalendar from "@fullcalendar/react";
 import dayGridPlugin from "@fullcalendar/daygrid";
-import jaLocale from "@fullcalendar/core/locales/ja";
+import enLocale from "@fullcalendar/core/locales/en-gb";
 import { DatesSetArg, EventContentArg } from "@fullcalendar/core/index.js";
+// @ts-ignore: CSS side-effect import declaration handled externally
 import "../../app/calendar.css";
 import {
   Balance,
@@ -98,7 +99,7 @@ const Calendar = ({
 
   return (
     <FullCalendar
-      locale={jaLocale}
+      locale={enLocale}
       plugins={[dayGridPlugin, interactionPlugin]}
       initialView="dayGridMonth"
       events={[...events, bgEvent]}

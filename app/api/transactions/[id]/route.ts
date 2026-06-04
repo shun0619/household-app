@@ -2,41 +2,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { createClient } from "@/app/lib/supabase/server";
 
-export async function DELETE(
-  request: NextRequest,
-  context: { params: Promise<{ id: string }> }
-) {
-  const { id } = await context.params; // ← await が必要
-
-  const supabase = await createClient();
-  const {
-    data: { user },
-    error: userError,
-  } = await supabase.auth.getUser();
-
-  if (userError || !user) {
-    return NextResponse.json(
-      { error: "ユーザーが認証されていません" },
-      { status: 401 }
-    );
-  }
-
-  const { error } = await supabase
-    .from("transactions")
-    .delete()
-    .eq("id", id)
-    .eq("user_id", user.id);
-
-  if (error) {
-    return NextResponse.json({ error: error.message }, { status: 500 });
-  }
-
-  return NextResponse.json(
-    { message: "Transaction deleted successfully" },
-    { status: 200 }
-  );
-}
-
 export async function PUT(
   request: NextRequest,
   context: { params: Promise<{ id: string }> }
@@ -51,7 +16,7 @@ export async function PUT(
 
   if (userError || !user) {
     return NextResponse.json(
-      { error: "ユーザーが認証されていません" },
+      { error: "User is not authenticated" },
       { status: 401 }
     );
   }
@@ -68,7 +33,7 @@ export async function PUT(
 
   if (categoryError || !categoryData) {
     return NextResponse.json(
-      { error: "カテゴリが見つかりません" },
+      { error: "Category not found" },
       { status: 400 }
     );
   }
@@ -91,13 +56,13 @@ export async function PUT(
 
   if (!data) {
     return NextResponse.json(
-      { error: "トランザクションが見つかりません" },
+      { error: "Transaction not found" },
       { status: 404 }
     );
   }
 
   return NextResponse.json(
-    { message: "トランザクションを更新しました。", transaction: data },
+    { message: "Transaction updated", transaction: data },
     { status: 200 }
   );
 }

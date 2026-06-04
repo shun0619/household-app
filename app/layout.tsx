@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+// @ts-ignore: side-effect import for CSS module
 import "./globals.css";
 
 const defaultUrl = process.env.VERCEL_URL

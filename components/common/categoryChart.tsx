@@ -33,29 +33,29 @@ export function CategoryChart({
   const [selectedType, setSelectedType] = useState<TransactionType>("income");
 
   const incomeCategoryColor: Record<IncomeCategory, string> = {
-    給料: theme.palette.incomeCategoryColor.給料,
-    副業: theme.palette.incomeCategoryColor.副業,
-    お小遣い: theme.palette.incomeCategoryColor.お小遣い,
+    Salary: theme.palette.incomeCategoryColor.Salary,
+    "Side Income": theme.palette.incomeCategoryColor["Side Income"],
+    Allowance: theme.palette.incomeCategoryColor.Allowance,
   };
 
   const expenseCategoryColor: Record<ExpenseCategory, string> = {
-    食費: theme.palette.expenseCategoryColor.食費,
-    日用品: theme.palette.expenseCategoryColor.日用品,
-    交通費: theme.palette.expenseCategoryColor.交通費,
-    娯楽: theme.palette.expenseCategoryColor.娯楽,
-    住居費: theme.palette.expenseCategoryColor.住居費,
-    交際費: theme.palette.expenseCategoryColor.交際費,
+    Food: theme.palette.expenseCategoryColor.Food,
+    "Daily Necessities": theme.palette.expenseCategoryColor["Daily Necessities"],
+    Transportation: theme.palette.expenseCategoryColor.Transportation,
+    Entertainment: theme.palette.expenseCategoryColor.Entertainment,
+    Housing: theme.palette.expenseCategoryColor.Housing,
+    "Social Expenses": theme.palette.expenseCategoryColor["Social Expenses"],
   };
 
   const categorySums = monthlyTransactions
     .filter((transaction) => transaction.type === selectedType)
-    .reduce<Record<IncomeCategory | ExpenseCategory | "未分類", number>>(
+    .reduce<Record<IncomeCategory | ExpenseCategory | "Uncategorized", number>>(
       (acc, transaction) => {
-        const categoryName = transaction.categories?.name || "未分類";
+        const categoryName = transaction.categories?.name || "Uncategorized";
         acc[categoryName] = (acc[categoryName] || 0) + transaction.amount;
         return acc;
       },
-      {} as Record<IncomeCategory | ExpenseCategory | "未分類", number>
+      {} as Record<IncomeCategory | ExpenseCategory | "Uncategorized", number>
     );
 
   const categoryLabel = Object.keys(categorySums);
@@ -67,7 +67,7 @@ export function CategoryChart({
     plugins: {
       title: {
         display: true,
-        text: "カテゴリ別収支",
+        text: "Category-wise Finances",
       },
     },
   };
@@ -111,16 +111,16 @@ export function CategoryChart({
   ) : monthlyTransactions.length > 0 ? (
     <>
       <FormControl fullWidth>
-        <InputLabel id="type-select-label">収支の種類</InputLabel>
+        <InputLabel id="type-select-label">Transaction Type</InputLabel>
         <Select
           labelId="type-select-label"
           id="type-select"
           value={selectedType}
-          label="収支の種類"
+          label="Transaction Type"
           onChange={(e) => setSelectedType(e.target.value as TransactionType)}
         >
-          <MenuItem value={"income"}>収入</MenuItem>
-          <MenuItem value={"expense"}>支出</MenuItem>
+          <MenuItem value={"income"}>Income</MenuItem>
+          <MenuItem value={"expense"}>Expense</MenuItem>
         </Select>
       </FormControl>
 
@@ -146,7 +146,7 @@ export function CategoryChart({
         width: "100%",
       }}
     >
-      <Typography variant="body1">データがありません</Typography>
+      <Typography variant="body1">No data available</Typography>
     </Box>
   );
 }

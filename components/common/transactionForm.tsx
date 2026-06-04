@@ -28,7 +28,7 @@ interface TransactionFormProps {
   onSaved?: () => void;
   selectedTransaction: TransactionWithCategory | null;
   setSelectedTransaction: (transaction: TransactionWithCategory | null) => void;
-  onDeleteTransaction: (id: string) => void;
+  onDeleteTransaction: (id: string | readonly string[]) => void;
 }
 const TransactionForm = ({
   isFormOpen,
@@ -86,7 +86,7 @@ const TransactionForm = ({
     >
       {/* ヘッダー */}
       <Box display="flex" justifyContent="space-between" mb={2}>
-        <Typography variant="h6">入力</Typography>
+        <Typography variant="h6">Input</Typography>
         <IconButton onClick={onCloseForm}>
           <CloseIcon />
         </IconButton>
@@ -106,14 +106,14 @@ const TransactionForm = ({
                   color="error"
                   onClick={() => resetTypeAndFields("expense")}
                 >
-                  支出
+                  Expense
                 </Button>
 
                 <Button
                   variant={field.value === "income" ? "contained" : "outlined"}
                   onClick={() => resetTypeAndFields("income")}
                 >
-                  収入
+                  Income
                 </Button>
               </ButtonGroup>
             )}
@@ -126,7 +126,7 @@ const TransactionForm = ({
             render={({ field }) => (
               <TextField
                 {...field}
-                label="日付"
+                label="Date"
                 type="date"
                 InputLabelProps={{ shrink: true }}
                 disabled
@@ -144,10 +144,10 @@ const TransactionForm = ({
                 variant="outlined"
                 error={!!errors.category}
               >
-                <InputLabel id="category-label">カテゴリ</InputLabel>
+                <InputLabel id="category-label">Category</InputLabel>
                 <Select
                   labelId="category-label"
-                  label="カテゴリ"
+                  label="Category"
                   value={field.value}
                   onChange={field.onChange}
                   onBlur={field.onBlur}
@@ -155,7 +155,7 @@ const TransactionForm = ({
                   inputRef={field.ref}
                 >
                   <MenuItem value="">
-                    <em>選択してください</em>
+                    <em>Select a category</em>
                   </MenuItem>
 
                   {(currentType === "expense"
@@ -180,7 +180,7 @@ const TransactionForm = ({
             render={({ field }) => (
               <TextField
                 {...field}
-                label="金額"
+                label="Amount"
                 type="number"
                 value={field.value === 0 ? "" : field.value}
                 error={!!errors.amount}
@@ -200,7 +200,7 @@ const TransactionForm = ({
             render={({ field }) => (
               <TextField
                 {...field}
-                label="内容"
+                label="Content"
                 type="text"
                 error={!!errors.content}
                 helperText={errors.content?.message}
@@ -216,7 +216,7 @@ const TransactionForm = ({
             fullWidth
             disabled={isSaving}
           >
-            {selectedTransaction ? "更新" : "保存"}
+            {selectedTransaction ? "Update" : "Save"}
           </Button>
 
           {/* 削除 */}
@@ -227,7 +227,7 @@ const TransactionForm = ({
               fullWidth
               onClick={deleteTransaction}
             >
-              削除
+              Delete
             </Button>
           )}
         </Stack>

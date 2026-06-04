@@ -45,7 +45,7 @@ export async function POST(request: NextRequest) {
 
   if (userError || !user) {
     return NextResponse.json(
-      { error: "ユーザーが認証されていません" },
+      { error: "User is not authenticated" },
       { status: 401 }
     );
   }
@@ -96,4 +96,38 @@ export async function POST(request: NextRequest) {
   if (insertError) return jsonError(insertError.message, 500);
 
   return NextResponse.json(inserted, { status: 201 });
+}
+
+export async function DELETE(
+  request: NextRequest,
+) {
+  const { ids } = await request.json();
+
+  const supabase = await createClient();
+  const {
+    data: { user },
+    error: userError,
+  } = await supabase.auth.getUser();
+
+  if (userError || !user) {
+    return NextResponse.json(
+      { error: "User is not authenticated" },
+      { status: 401 }
+    );
+  }
+
+  const { error } = await supabase
+    .from("transactions")
+    .delete()
+    .in("id", ids)
+    .eq("user_id", user.id);
+
+  if (error) {
+    return NextResponse.json({ error: error.message }, { status: 500 });
+  }
+
+  return NextResponse.json(
+    { message: "Transaction deleted successfully" },
+    { status: 200 }
+  );
 }

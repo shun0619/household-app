@@ -18,7 +18,7 @@ export function useTransactionForm(
   categories: Category[],
   selectedTransaction: TransactionWithCategory | null,
   onSaved?: () => void,
-  onDeleteTransaction?: (id: string) => void,
+  onDeleteTransaction?: (id: string | string[]) => void,
   setSelectedTransaction?: (t: TransactionWithCategory | null) => void
 ) {
   // 保存中のローディング状態
@@ -56,14 +56,14 @@ export function useTransactionForm(
     .filter((c) => c.type === "income")
     .map((c) => ({
       label: c.name,
-      icon: IconComponents[c.name] ?? "未分類",
+      icon: IconComponents[c.name] ?? "Uncategorized",
     }));
 
   const expenseCategories = categories
     .filter((c) => c.type === "expense")
     .map((c) => ({
       label: c.name,
-      icon: IconComponents[c.name] ?? "未分類",
+      icon: IconComponents[c.name] ?? "Uncategorized",
     }));
 
   /**

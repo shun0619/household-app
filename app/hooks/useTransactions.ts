@@ -4,7 +4,7 @@ import { Category, TransactionWithCategory } from "@/app/types";
 
 export function useTransactions(currentMonth: Date, currentDay: string) {
   const [transactions, setTransactions] = useState<TransactionWithCategory[]>(
-    []
+    [],
   );
   const [categories, setCategories] = useState<Category[]>([]);
   const [isLoading, setIsLoading] = useState(true);
@@ -47,23 +47,32 @@ export function useTransactions(currentMonth: Date, currentDay: string) {
 
   // 日次フィルタ
   const dailyTransactions = monthlyTransactions.filter(
-    (t) => t.date === currentDay
+    (t) => t.date === currentDay,
   );
 
   // 削除処理
   const deleteTransaction = useCallback(
-    async (id: string) => {
+    async (id: string | readonly string[]) => {
       try {
-        const res = await fetch(`/api/transactions/${id}`, {
+        const transactionIds = Array.isArray(id) ? id : [id];
+
+        const res = await fetch("/api/transactions", {
           method: "DELETE",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify({
+            ids: transactionIds,
+          }),
         });
+
         if (!res.ok) throw new Error("Failed to delete transaction");
         await fetchTransactions();
       } catch (err) {
         console.error(err);
       }
     },
-    [fetchTransactions]
+    [fetchTransactions],
   );
 
   return {

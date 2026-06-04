@@ -42,8 +42,8 @@ export default function Sidebar({
   const pathname = usePathname();
 
   const menuItems: MenuItem[] = [
-    { text: "ホーム", path: "/dashboard", icon: <AddHomeIcon /> },
-    { text: "月間レポート", path: "/dashboard/report", icon: <AssessmentIcon /> },
+    { text: "Home", path: "/dashboard", icon: <AddHomeIcon /> },
+    { text: "Monthly Report", path: "/dashboard/report", icon: <AssessmentIcon /> },
   ];
 
   const baseLinkStyle: CSSProperties = {

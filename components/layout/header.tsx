@@ -34,7 +34,7 @@ export default function Header({
         </IconButton>
 
         <Typography variant="h6" noWrap sx={{ flexGrow: 1 }}>
-          家計簿
+          Household App
         </Typography>
 
         <LogoutButton />

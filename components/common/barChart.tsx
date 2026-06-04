@@ -46,12 +46,12 @@ export const BarChart = ({ monthlyTransactions, isLoading }: BarChartProps) => {
     labels: dateLabels,
     datasets: [
       {
-        label: "支出",
+        label: "Expense",
         data: expenseData,
         backgroundColor: theme.palette.expenseColor.light,
       },
       {
-        label: "収入",
+        label: "Income",
         data: incomeData,
         backgroundColor: theme.palette.incomeColor.light,
       },
@@ -64,7 +64,7 @@ export const BarChart = ({ monthlyTransactions, isLoading }: BarChartProps) => {
     plugins: {
       title: {
         display: true,
-        text: "日別収支",
+        text: "Daily Finances",
       },
     },
   };
@@ -93,7 +93,7 @@ export const BarChart = ({ monthlyTransactions, isLoading }: BarChartProps) => {
         width: "100%",
       }}
     >
-      <Typography variant="body1">データがありません</Typography>
+      <Typography variant="body1">No data available</Typography>
     </Box>
   );
 };

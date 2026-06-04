@@ -75,22 +75,23 @@ function TransactionTableHead(props: TransactionTableHeadProps) {
             direction={order}
             onClick={createSortHandler()}
           >
-            日付
+            Date
           </TableSortLabel>
         </TableCell>
 
-        <TableCell sx={{ width: "25%" }}>カテゴリー</TableCell>
-        <TableCell sx={{ width: "25%" }}>金額</TableCell>
-        <TableCell sx={{ width: "25%" }}>内容</TableCell>
+        <TableCell sx={{ width: "25%" }}>Category</TableCell>
+        <TableCell sx={{ width: "25%" }}>Amount</TableCell>
+        <TableCell sx={{ width: "25%" }}>Description</TableCell>
       </TableRow>
     </TableHead>
   );
 }
 interface TransactionTableToolbarProps {
   numSelected: number;
+  onDeleteSelected: () => Promise<void>;
 }
 function TransactionTableToolbar(props: TransactionTableToolbarProps) {
-  const { numSelected } = props;
+  const { numSelected, onDeleteSelected } = props;
   return (
     <Toolbar
       sx={[
@@ -102,7 +103,7 @@ function TransactionTableToolbar(props: TransactionTableToolbarProps) {
           bgcolor: (theme) =>
             alpha(
               theme.palette.primary.main,
-              theme.palette.action.activatedOpacity
+              theme.palette.action.activatedOpacity,
             ),
         },
       ]}
@@ -123,12 +124,12 @@ function TransactionTableToolbar(props: TransactionTableToolbarProps) {
           id="tableTitle"
           component="div"
         >
-          月の収支
+          Monthly Finances
         </Typography>
       )}
       {numSelected > 0 && (
         <Tooltip title="Delete">
-          <IconButton>
+          <IconButton onClick={onDeleteSelected}>
             <DeleteIcon />
           </IconButton>
         </Tooltip>
@@ -139,6 +140,7 @@ function TransactionTableToolbar(props: TransactionTableToolbarProps) {
 
 interface TransactionTableProps {
   monthlyTransactions: TransactionWithCategory[];
+  onDeleteTransaction: (id: string | readonly string[]) => Promise<void>;
 }
 
 function FinancialItem({
@@ -157,7 +159,7 @@ function FinancialItem({
         fontWeight={"fontWeightBold"}
         sx={{ color: color, wordBreak: "break-word" }}
       >
-        ¥{formatCurrency(value)}
+        {formatCurrency(value)}
       </Typography>
     </Grid>
   );
@@ -165,10 +167,11 @@ function FinancialItem({
 
 export function TransactionTable({
   monthlyTransactions,
+  onDeleteTransaction,
 }: TransactionTableProps) {
   const theme = useTheme();
   const [order, setOrder] = useState<Order>("asc");
-  const [selected, setSelected] = useState<readonly string[]>([]);
+  const [selected, setSelected] = useState<string | readonly string[]>([]);
   const [page, setPage] = useState(0);
   const [rowsPerPage, setRowsPerPage] = useState(5);
 
@@ -201,7 +204,7 @@ export function TransactionTable({
     } else if (selectedIndex > 0) {
       newSelected = newSelected.concat(
         selected.slice(0, selectedIndex),
-        selected.slice(selectedIndex + 1)
+        selected.slice(selectedIndex + 1),
       );
     }
     setSelected(newSelected);
@@ -212,10 +215,18 @@ export function TransactionTable({
   };
 
   const handleChangeRowsPerPage = (
-    event: React.ChangeEvent<HTMLInputElement>
+    event: React.ChangeEvent<HTMLInputElement>,
   ) => {
     setRowsPerPage(parseInt(event.target.value, 10));
     setPage(0);
+  };
+
+  const handleDeleteSelected = async () => {
+    if (confirm("Delete selected transactions?")) {
+      await onDeleteTransaction(Array.isArray(selected) ? selected : [selected]);
+
+      setSelected([]);
+    }
   };
 
   // Avoid a layout jump when reaching the last page with empty rows.
@@ -229,7 +240,7 @@ export function TransactionTable({
       [...monthlyTransactions]
         .sort(getDateComparator(order, "date"))
         .slice(page * rowsPerPage, page * rowsPerPage + rowsPerPage),
-    [page, rowsPerPage, monthlyTransactions, order]
+    [page, rowsPerPage, monthlyTransactions, order],
   );
 
   return (
@@ -246,23 +257,26 @@ export function TransactionTable({
           }}
         >
           <FinancialItem
-            title="収入"
+            title="Income"
             value={income}
             color={theme.palette.incomeColor.main}
           />
           <FinancialItem
-            title="支出"
+            title="Expense"
             value={expense}
             color={theme.palette.expenseColor.main}
           />
           <FinancialItem
-            title="残高"
+            title="Balance"
             value={balance}
             color={theme.palette.balanceColor.main}
           />
         </Grid>
 
-        <TransactionTableToolbar numSelected={selected.length} />
+        <TransactionTableToolbar
+          numSelected={selected.length}
+          onDeleteSelected={handleDeleteSelected}
+        />
 
         {/* TableHead は外に出す */}
         <Table sx={{ minWidth: 750 }}>
@@ -307,17 +321,23 @@ export function TransactionTable({
                         inputProps={{ "aria-labelledby": labelId }}
                       />
                     </TableCell>
-                    <TableCell sx={{ width: "25%" }}>{transaction.date}</TableCell>
+                    <TableCell sx={{ width: "25%" }}>
+                      {transaction.date}
+                    </TableCell>
                     <TableCell sx={{ width: "25%" }}>
                       {
                         IconComponents[
-                          transaction?.categories?.name ?? "未分類"
+                          transaction?.categories?.name ?? "Uncategorized"
                         ]
                       }
-                      {transaction.categories?.name || "未分類"}
+                      {transaction.categories?.name || "Uncategorized"}
                     </TableCell>
-                    <TableCell sx={{ width: "25%" }}>¥{formatCurrency(transaction.amount)}</TableCell>
-                    <TableCell sx={{ width: "25%" }}>{transaction.content}</TableCell>
+                    <TableCell sx={{ width: "25%" }}>
+                      {formatCurrency(transaction.amount)}
+                    </TableCell>
+                    <TableCell sx={{ width: "25%" }}>
+                      {transaction.content}
+                    </TableCell>
                   </TableRow>
                 );
               })}

@@ -20,7 +20,7 @@ const ReportPage = () => {
 
   const currentDay = format(new Date(), "yyyy-MM-dd");
   const [currentMonth, setCurrentMonth] = useState<Date>(new Date());
-  const { monthlyTransactions, isLoading } = useTransactions(
+  const { monthlyTransactions, isLoading, deleteTransaction } = useTransactions(
     currentMonth,
     currentDay
   );
@@ -52,7 +52,7 @@ const ReportPage = () => {
       </Grid>
       <Grid size={{ xs: 12 }}>
         <Paper sx={{ ...commonPaperStyle, height: "600px" }}>
-          <TransactionTable monthlyTransactions={monthlyTransactions} />
+          <TransactionTable monthlyTransactions={monthlyTransactions} onDeleteTransaction={deleteTransaction} />
         </Paper>
       </Grid>
     </Grid>
